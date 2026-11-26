@@ -11,7 +11,7 @@ Gandalf (albo ktoś inny z Drużyny) stoi na pulpicie Maca i pokazuje, co robi C
 | skończył | podskakuje, zielony dymek „gotowe!”; kliknij postać, żeby odpoczęła |
 | nic się nie dzieje | pyka fajkę |
 
-Kliknięcie postaci, gdy Claude pracuje albo odpoczywa, odpala sztuczkę (za każdym razem inną). Każda kończy się
+Kliknięcie postaci, gdy nic się nie dzieje, odpala sztuczkę (za każdym razem inną). Każda kończy się
 cytatem z filmów; dymek zostaje tak długo, żeby dało się go przeczytać:
 
 | Postać | Sztuczka → cytat |
@@ -28,7 +28,7 @@ Konkretną sztuczkę wybierzesz z menu **Sztuczki** na pasku.
 
 Przy kilku sesjach naraz postać pokazuje najpilniejszą: czeka > pracuje > skończył > odpoczywa.
 
-Kliknięcie postaci, gdy Claude czeka lub skończył, przenosi do tej sesji (do najnowszej, jeśli jest ich kilka).
+Kliknięcie postaci, gdy Claude pracuje, czeka lub skończył, przenosi do tej sesji (do najnowszej, jeśli jest ich kilka).
 Menu na pasku pokazuje wszystkie sesje, a kliknięcie pozycji przenosi do jej okna:
 
 | Gdzie działa Claude Code | Dokąd przenosi |

@@ -99,3 +99,17 @@ enum Jump: Equatable {
         return script.executeAndReturnError(&error).booleanValue
     }
 }
+
+/// What a click on the figure does.
+enum ClickAction: Equatable {
+    case trick
+    /// `acknowledge` sends finished sessions back to rest once the person has gone to look.
+    case jump(SessionRecord, acknowledge: Bool)
+
+    /// Waiting, working or finished: the latest such session. Resting, or nowhere to go: a trick.
+    static func of(_ summary: Summary) -> ClickAction {
+        guard summary.state != .idle,
+              let session = summary.sessions.first(where: { Jump.plan(for: $0) != .none }) else { return .trick }
+        return .jump(session, acknowledge: summary.state == .done)
+    }
+}

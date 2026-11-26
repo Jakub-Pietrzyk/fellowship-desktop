@@ -123,14 +123,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.button?.image = menuBarImage()
     }
 
-    /// Waiting or finished: the click takes the person to that session (the latest one, if several); finished
-    /// sessions then go back to rest. Working or resting: the figure does a trick.
     private func petClicked() {
-        guard summary.state == .done || summary.state == .blocked else { return petView.playRandomTrick() }
-        if let session = summary.sessions.first { Jump.plan(for: session).perform() }
-        if summary.state == .done {
-            store.acknowledgeDone()
-            refresh()
+        switch ClickAction.of(summary) {
+        case .trick:
+            petView.playRandomTrick()
+        case let .jump(session, acknowledge):
+            Jump.plan(for: session).perform()
+            if acknowledge {
+                store.acknowledgeDone()
+                refresh()
+            }
         }
     }
 

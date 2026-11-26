@@ -329,3 +329,42 @@ final class TrickTests: XCTestCase {
         XCTAssertEqual(Stage(sprite: nil).headTop, 2)
     }
 }
+
+final class ClickActionTests: XCTestCase {
+    private let now = Date()
+
+    private func session(_ state: PetState, host: String? = "com.anthropic.claudefordesktop") -> SessionRecord {
+        SessionRecord(state: state, cwd: "/a/bodyvibes_mobile", updated: now, hostBundleID: host)
+    }
+
+    private func summary(_ state: PetState, _ sessions: [SessionRecord]) -> Summary {
+        Summary(state: state, sessions: sessions, total: sessions.count)
+    }
+
+    func testRestingFigureDoesATrick() {
+        XCTAssertEqual(ClickAction.of(summary(.idle, [session(.idle)])), .trick)
+        XCTAssertEqual(ClickAction.of(.empty), .trick)
+    }
+
+    func testWorkingFigureTakesYouToTheSession() {
+        let working = session(.working)
+        XCTAssertEqual(ClickAction.of(summary(.working, [working])), .jump(working, acknowledge: false))
+    }
+
+    func testWaitingFigureTakesYouToTheSession() {
+        let blocked = session(.blocked)
+        XCTAssertEqual(ClickAction.of(summary(.blocked, [blocked])), .jump(blocked, acknowledge: false))
+    }
+
+    func testFinishedFigureTakesYouThereAndGoesBackToRest() {
+        let done = session(.done)
+        XCTAssertEqual(ClickAction.of(summary(.done, [done])), .jump(done, acknowledge: true))
+    }
+
+    func testSkipsSessionsWithNowhereToJump() {
+        let unknown = session(.working, host: nil)
+        let known = session(.working)
+        XCTAssertEqual(ClickAction.of(summary(.working, [unknown, known])), .jump(known, acknowledge: false))
+        XCTAssertEqual(ClickAction.of(summary(.working, [unknown])), .trick)
+    }
+}
